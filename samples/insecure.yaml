@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info: {title: Insecure Demo, version: "1.0"}
+servers: [{url: "http://api.example.com"}]
+components:
+  securitySchemes:
+    urlKey: {type: apiKey, in: query, name: key}
+paths:
+  /payments:
+    post: {security: [], responses: {"200": {description: OK}}}
+  /orders:
+    get: {security: [{urlKey: []}], responses: {"200": {description: OK}}}
