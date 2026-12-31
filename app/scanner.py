@@ -1,8 +1,6 @@
-
 from typing import Any
 
 import yaml
-
 
 MAX_SPEC_BYTES = 2 * 1024 * 1024
 
@@ -48,9 +46,7 @@ def load_spec(raw: bytes) -> dict[str, Any]:
         raise SpecError("Specification root must be an object.")
 
     if not spec.get("openapi") and not spec.get("swagger"):
-        raise SpecError(
-            "Specification does not identify an OpenAPI or Swagger version."
-        )
+        raise SpecError("Specification does not identify an OpenAPI or Swagger version.")
 
     if not isinstance(spec.get("paths"), dict):
         raise SpecError("Specification must contain a valid paths object.")

@@ -11,12 +11,15 @@ def test_health():
     assert client.get("/health").status_code == 200
 
 
-@pytest.mark.parametrize("security, expected", [
-    ([], "not_required"),
-    (None, "not_declared"),
-    ([{}], "optional"),
-    ([{"key": []}], "required"),
-])
+@pytest.mark.parametrize(
+    "security, expected",
+    [
+        ([], "not_required"),
+        (None, "not_declared"),
+        ([{}], "optional"),
+        ([{"key": []}], "required"),
+    ],
+)
 def test_auth(security, expected):
     spec = {"openapi": "3.0.3", "paths": {"/x": {"get": {"security": security}}}}
     endpoint = scan(spec)["endpoints"][0]

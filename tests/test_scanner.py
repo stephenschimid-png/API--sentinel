@@ -9,7 +9,7 @@ def test_load_valid_openapi_yaml():
 
 
 def test_load_valid_json():
-    spec = load_spec(b"{\"openapi\": \"3.0.3\", \"paths\": {}}")
+    spec = load_spec(b'{"openapi": "3.0.3", "paths": {}}')
     assert spec["openapi"] == "3.0.3"
 
 
@@ -46,12 +46,20 @@ def test_reject_invalid_security_declaration():
 
 
 def test_global_authentication_inheritance():
-    spec = {"openapi": "3.0.3", "security": [{"bearerAuth": []}], "paths": {"/products": {"get": {}}}}
+    spec = {
+        "openapi": "3.0.3",
+        "security": [{"bearerAuth": []}],
+        "paths": {"/products": {"get": {}}},
+    }
     assert scan(spec)["endpoints"][0]["authentication"] == "required"
 
 
 def test_operation_security_override():
-    spec = {"openapi": "3.0.3", "security": [{"bearerAuth": []}], "paths": {"/products": {"get": {"security": []}}}}
+    spec = {
+        "openapi": "3.0.3",
+        "security": [{"bearerAuth": []}],
+        "paths": {"/products": {"get": {"security": []}}},
+    }
     endpoint = scan(spec)["endpoints"][0]
     assert endpoint["authentication"] == "not_required"
     assert endpoint["requires_review"] is True
