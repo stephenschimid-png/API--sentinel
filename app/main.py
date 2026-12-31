@@ -1,6 +1,7 @@
 from fastapi import FastAPI, HTTPException, UploadFile
 
-from app.scanner import MAX_SPEC_BYTES, SpecError, load_spec, scan
+from app.analyzers.findings import scan_with_findings
+from app.scanner import MAX_SPEC_BYTES, SpecError, load_spec
 
 app = FastAPI(title="API Sentinel")
 
@@ -13,6 +14,6 @@ def health():
 @app.post("/scan")
 def scan_file(file: UploadFile):
     try:
-        return scan(load_spec(file.file.read(MAX_SPEC_BYTES + 1)))
+        return scan_with_findings(load_spec(file.file.read(MAX_SPEC_BYTES + 1)))
     except SpecError as exc:
         raise HTTPException(400, str(exc)) from exc
