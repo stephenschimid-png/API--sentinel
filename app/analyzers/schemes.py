@@ -1,5 +1,6 @@
 from typing import Any
 
+from app.analyzers.secrets import secret_findings
 from app.analyzers.transport import transport_findings
 
 ORDER = {"high": 0, "medium": 1, "low": 2}
@@ -76,6 +77,6 @@ def scheme_findings(spec: dict[str, Any]) -> list[dict[str, str]]:
 
 def add_scheme_findings(spec: dict[str, Any], findings: list[dict]) -> list[dict]:
     return sorted(
-        findings + scheme_findings(spec) + transport_findings(spec),
+        findings + scheme_findings(spec) + transport_findings(spec) + secret_findings(spec),
         key=lambda f: ORDER[f["severity"]],
     )
