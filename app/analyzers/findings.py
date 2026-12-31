@@ -1,5 +1,6 @@
 from typing import Any
 
+from app.analyzers.schemes import add_scheme_findings
 from app.scanner import scan
 
 WRITE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
@@ -39,5 +40,5 @@ def auth_findings(endpoints: list[dict[str, Any]]) -> list[dict[str, str]]:
 
 def scan_with_findings(spec: dict[str, Any]) -> dict[str, Any]:
     result = scan(spec)
-    result["findings"] = auth_findings(result["endpoints"])
+    result["findings"] = add_scheme_findings(spec, auth_findings(result["endpoints"]))
     return result
