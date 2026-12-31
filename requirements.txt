@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+httpx
+PyYAML
+python-multipart
+pydantic
+pytest
+pytest-cov
+ruff
