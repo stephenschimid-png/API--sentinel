@@ -23,11 +23,7 @@ class SpecError(ValueError):
 
 
 def load_spec(raw: bytes) -> dict[str, Any]:
-    """
-    Safely parse an OpenAPI or Swagger specification.
-
-    JSON is also supported because JSON is valid YAML.
-    """
+    """Safely parse an OpenAPI or Swagger specification."""
 
     if not isinstance(raw, bytes):
         raise SpecError("The specification must be provided as bytes.")
@@ -56,23 +52,14 @@ def load_spec(raw: bytes) -> dict[str, Any]:
             "Specification does not identify an OpenAPI or Swagger version."
         )
 
-    paths = spec.get("paths")
-
-    if not isinstance(paths, dict):
+    if not isinstance(spec.get("paths"), dict):
         raise SpecError("Specification must contain a valid paths object.")
 
     return spec
 
 
-def get_authentication_status(
-    security: Any,
-) -> str:
-    """
-    Interpret an OpenAPI security requirement.
-
-    This describes what the specification declares.
-    It does not verify actual API enforcement.
-    """
+def get_authentication_status(security: Any) -> str:
+    """Interpret authentication requirements declared in a specification."""
 
     if security is None:
         return "not_declared"
@@ -85,9 +72,7 @@ def get_authentication_status(
 
     for requirement in security:
         if not isinstance(requirement, dict):
-            raise SpecError(
-                "Each security requirement must be an object."
-            )
+            raise SpecError("Each security requirement must be an object.")
 
         if not requirement:
             return "optional"
@@ -96,9 +81,7 @@ def get_authentication_status(
 
 
 def scan(spec: dict[str, Any]) -> dict[str, Any]:
-    """
-    Extract API endpoints and their declared authentication settings.
-    """
+    """Extract API endpoints and their declared authentication settings."""
 
     if not isinstance(spec, dict):
         raise SpecError("Specification must be an object.")
@@ -112,7 +95,6 @@ def scan(spec: dict[str, Any]) -> dict[str, Any]:
     skipped_paths = []
 
     for path, path_item in paths.items():
-
         if not isinstance(path, str):
             skipped_paths.append(str(path))
             continue
@@ -125,7 +107,6 @@ def scan(spec: dict[str, Any]) -> dict[str, Any]:
             continue
 
         for method, operation in path_item.items():
-
             method_lower = str(method).lower()
 
             if method_lower not in HTTP_METHODS:
@@ -135,8 +116,6 @@ def scan(spec: dict[str, Any]) -> dict[str, Any]:
                 skipped_paths.append(path)
                 continue
 
-            # Operation-level security overrides global security.
-            # An explicitly empty list means authentication is not required.
             if "security" in operation:
                 security = operation["security"]
             else:
