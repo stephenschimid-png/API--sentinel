@@ -1,6 +1,7 @@
 """Deliberately vulnerable practice app with fictional data. Run on 127.0.0.1 only."""
 
 from fastapi import FastAPI, Header, HTTPException
+from fastapi.responses import PlainTextResponse
 
 app = FastAPI()
 USERS = {"Bearer token-alice": "alice", "Bearer token-bob": "bob"}
@@ -48,3 +49,9 @@ def admin_settings(authorization: str = Header("")):
         current_user(authorization)
         raise HTTPException(403, "Admins only")
     return {"signups": "open"}
+
+
+@app.get("/debug")
+def debug():  # bugs: leaks a version number and error details
+    text = "Traceback (most recent call last): fictional practice error"
+    return PlainTextResponse(text, 500, headers={"X-Powered-By": "DemoServer/1.0"})
