@@ -33,3 +33,18 @@ def bobs_note(authorization: str = Header("")):
     if current_user(authorization) != "bob":
         raise HTTPException(404, "Not found")
     return {"id": 2, "owner": "bob", "text": "Fictional note"}
+
+
+@app.get("/admin/users")
+def admin_users(authorization: str = Header("")):
+    if authorization != "Bearer token-admin":
+        current_user(authorization)  # bug: any logged-in user gets through
+    return [{"user": "alice"}, {"user": "bob"}]
+
+
+@app.get("/admin/settings")
+def admin_settings(authorization: str = Header("")):
+    if authorization != "Bearer token-admin":
+        current_user(authorization)
+        raise HTTPException(403, "Admins only")
+    return {"signups": "open"}
