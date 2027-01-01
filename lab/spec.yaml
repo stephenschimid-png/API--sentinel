@@ -1,0 +1,11 @@
+openapi: 3.0.3
+info: {title: Practice Lab, version: "1.0"}
+security: [{bearerAuth: []}]
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+paths:
+  /profile:
+    get: {responses: {"200": {description: OK}}}
+  /invoices:
+    get: {responses: {"200": {description: OK}}}
