@@ -1,15 +1,35 @@
-"""Deliberately vulnerable practice app. Run on 127.0.0.1 only."""
+"""Deliberately vulnerable practice app with fictional data. Run on 127.0.0.1 only."""
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Header, HTTPException
 
 app = FastAPI()
+USERS = {"Bearer token-alice": "alice", "Bearer token-bob": "bob"}
+
+
+def current_user(authorization: str) -> str:
+    if authorization not in USERS:
+        raise HTTPException(401, "Login required")
+    return USERS[authorization]
 
 
 @app.get("/profile")
-def profile():
-    raise HTTPException(401, "Login required")
+def profile(authorization: str = Header("")):
+    return {"user": current_user(authorization)}
 
 
 @app.get("/invoices")
-def invoices():  # the bug: no login check
+def invoices():  # bug: no login check
     return [{"id": 1, "customer": "Fictional Customer", "amount": 100}]
+
+
+@app.get("/orders/2")
+def bobs_order(authorization: str = Header("")):
+    current_user(authorization)  # bug: never checks who owns the order
+    return {"id": 2, "owner": "bob", "item": "Fictional laptop"}
+
+
+@app.get("/notes/2")
+def bobs_note(authorization: str = Header("")):
+    if current_user(authorization) != "bob":
+        raise HTTPException(404, "Not found")
+    return {"id": 2, "owner": "bob", "text": "Fictional note"}
