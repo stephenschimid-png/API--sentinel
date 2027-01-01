@@ -55,3 +55,14 @@ def admin_settings(authorization: str = Header("")):
 def debug():  # bugs: leaks a version number and error details
     text = "Traceback (most recent call last): fictional practice error"
     return PlainTextResponse(text, 500, headers={"X-Powered-By": "DemoServer/1.0"})
+
+
+hits = []
+
+
+@app.get("/limited")
+def limited():  # correct behaviour: 5 requests, then 429
+    hits.append(1)
+    if len(hits) > 5:
+        raise HTTPException(429, "Too many requests")
+    return {"ok": True}
