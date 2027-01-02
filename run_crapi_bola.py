@@ -1,8 +1,7 @@
-"""Can account A read account B's vehicle location in local crAPI?"""
-
 import json
 from datetime import datetime, timedelta, timezone
 from getpass import getpass
+from pathlib import Path
 
 import httpx
 
@@ -22,12 +21,24 @@ def login(who):
 
 
 alice, bob = login("Alice"), login("Bob")
+
 expires = datetime.now(timezone.utc) + timedelta(hours=1)
+
 gate = Gate([Authorization("http", "127.0.0.1", 8888, "me", "my own local crAPI", expires)])
+
 cars = gate.send(
     "GET", f"{BASE}/identity/api/v2/vehicle/vehicles", {"Authorization": f"Bearer {bob}"}
 ).json()
+
 if not cars:
     raise SystemExit("Bob has no vehicle. Add it in crAPI first.")
+
 path = f"/identity/api/v2/vehicle/{cars[0]['uuid']}/location"
-print(json.dumps(check_bola(gate, BASE, [path], alice, bob), indent=2))
+
+result = check_bola(gate, BASE, [path], alice, bob)
+
+output = Path("evidence/stage4/bola-results.json")
+output.write_text(json.dumps(result, indent=2) + "\n")
+
+print(json.dumps(result, indent=2))
+print(f"\nEvidence saved: {output}")
