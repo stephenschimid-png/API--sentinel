@@ -12,6 +12,7 @@ from pathlib import Path
 import httpx
 
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
+LOGIN_METHODS = {"POST"}  # allowed only via send_login_attempt, never send()
 MAX_BODY = 1024 * 1024
 PROOF_PATH = "/.well-known/api-sentinel.txt"
 
@@ -116,6 +117,11 @@ class Gate:
     def send(self, method: str, url: str, headers: dict | None = None) -> httpx.Response:
         return self._send(method.upper(), httpx.URL(url), headers, proving=False)
 
+    def send_login_attempt(self, url: str, json: dict) -> httpx.Response:
+        """POST to a login-style endpoint only. For rate-limit testing: wrong
+        credentials only, never anything that could succeed in changing state."""
+        return self._send("POST", httpx.URL(url), None, proving=False, body=json)
+
     def verify_ownership(self, base_url: str) -> None:
         url = httpx.URL(base_url).copy_with(path=PROOF_PATH, query=None)
         response = self._send("GET", url, None, proving=True)
@@ -124,10 +130,12 @@ class Gate:
             raise Blocked("ownership proof not found")
         self.verified.add((auth.scheme, auth.host, auth.port))
 
-    def _send(self, method, url, headers, proving) -> httpx.Response:
+    def _send(self, method, url, headers, proving, body=None) -> httpx.Response:
         with self.lock:
             try:
-                if method not in SAFE_METHODS:
+                if method not in SAFE_METHODS and not (
+                    method in LOGIN_METHODS and body is not None
+                ):
                     raise Blocked("only GET, HEAD and OPTIONS are allowed for now")
                 self.check_limits()
                 auth, address = self.authorize(url)
@@ -136,7 +144,7 @@ class Gate:
                     raise Blocked("domain ownership is not verified")
                 self.stopped.wait(max(0.0, self.last + self.min_interval - time.monotonic()))
                 self.check_limits()
-                response = self._request(method, url, address, headers)
+                response = self._request(method, url, address, headers, body)
             except Blocked as exc:
                 self.audit(method, url, f"blocked: {exc}")
                 raise
@@ -146,7 +154,7 @@ class Gate:
             self.audit(method, url, f"status {response.status_code}")
             return response
 
-    def _request(self, method, url, address, headers) -> httpx.Response:
+    def _request(self, method, url, address, headers, body=None) -> httpx.Response:
         self.sent += 1
         self.last = time.monotonic()
         headers = {k: v for k, v in (headers or {}).items() if k.lower() != "host"}
@@ -164,6 +172,7 @@ class Gate:
                 method,
                 url.copy_with(host=address),
                 headers=headers,
+                json=body,
                 extensions={"sni_hostname": url.host},
             ) as reply:
                 body = b""
