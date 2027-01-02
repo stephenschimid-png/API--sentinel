@@ -1,0 +1,194 @@
+{
+  "static": [
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "medium",
+      "confidence": "low",
+      "endpoint": "GET /workshop/api/mechanic/receive_report",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication is optional",
+      "severity": "low",
+      "confidence": "low",
+      "endpoint": "GET /workshop/api/shop/return_qr_code",
+      "evidence": "The specification shows authentication as 'optional'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/signup",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/login",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/forget-password",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v3/check-otp",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v2/check-otp",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v4.0/user/login-with-token",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v2.7/user/login-with-token",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    },
+    {
+      "title": "Public sign-in route: review by hand",
+      "severity": "info",
+      "confidence": "low",
+      "endpoint": "POST /workshop/api/mechanic/signup",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "Check rate limits, error messages and code or token expiry."
+    }
+  ],
+  "authentication": {
+    "findings": [],
+    "passed": [
+      "GET /identity/api/v2/user/videos/convert_video",
+      "GET /identity/api/v2/vehicle/vehicles",
+      "GET /community/api/v2/community/posts/recent",
+      "GET /workshop/api/shop/products",
+      "GET /workshop/api/shop/orders/all",
+      "GET /workshop/api/management/users/all",
+      "GET /workshop/api/mechanic/",
+      "GET /workshop/api/mechanic/mechanic_report",
+      "GET /workshop/api/mechanic/service_requests"
+    ],
+    "not_tested": [
+      "POST /identity/api/auth/signup",
+      "POST /identity/api/auth/login",
+      "POST /identity/api/auth/forget-password",
+      "POST /identity/api/auth/v3/check-otp",
+      "POST /identity/api/auth/v2/check-otp",
+      "POST /identity/api/auth/v4.0/user/login-with-token",
+      "POST /identity/api/auth/v2.7/user/login-with-token",
+      "POST /identity/api/v2/user/reset-password",
+      "POST /identity/api/v2/user/change-email",
+      "POST /identity/api/v2/user/verify-email-token",
+      "GET /identity/api/v2/user/dashboard (inconclusive: status 404)",
+      "POST /identity/api/v2/user/pictures",
+      "POST /identity/api/v2/user/videos",
+      "GET /identity/api/v2/user/videos/{video_id}",
+      "PUT /identity/api/v2/user/videos/{video_id}",
+      "DELETE /identity/api/v2/user/videos/{video_id}",
+      "DELETE /identity/api/v2/admin/videos/{video_id}",
+      "POST /identity/api/v2/vehicle/add_vehicle",
+      "GET /identity/api/v2/vehicle/{vehicleId}/location",
+      "POST /identity/api/v2/vehicle/resend_email",
+      "GET /community/api/v2/community/posts/{postId}",
+      "POST /community/api/v2/community/posts",
+      "POST /community/api/v2/community/posts/{postId}/comment",
+      "POST /community/api/v2/coupon/new-coupon",
+      "POST /community/api/v2/coupon/validate-coupon",
+      "POST /workshop/api/shop/products",
+      "POST /workshop/api/shop/orders",
+      "PUT /workshop/api/shop/orders/{order_id}",
+      "GET /workshop/api/shop/orders/{order_id}",
+      "POST /workshop/api/shop/orders/return_order",
+      "POST /workshop/api/shop/apply_coupon",
+      "GET /workshop/api/shop/return_qr_code",
+      "POST /workshop/api/merchant/contact_mechanic",
+      "GET /workshop/api/mechanic/receive_report",
+      "POST /workshop/api/mechanic/signup"
+    ]
+  },
+  "responses": {
+    "findings": [
+      {
+        "title": "Software version disclosed",
+        "severity": "low",
+        "confidence": "medium",
+        "endpoint": "GET /identity/api/v2/user/dashboard",
+        "evidence": {
+          "status": 404,
+          "content_type": "application/json",
+          "bytes": 58,
+          "sha256": "d42f5d92d53c07f89a4c32eff59067bea6e7bb290472ebedc2844810f06dc32a"
+        },
+        "remediation": "Remove versions from headers.",
+        "also_seen_on": [
+          "GET /identity/api/v2/user/videos/convert_video",
+          "GET /identity/api/v2/vehicle/vehicles",
+          "GET /community/api/v2/community/posts/recent",
+          "GET /workshop/api/shop/products",
+          "GET /workshop/api/shop/orders/all",
+          "GET /workshop/api/shop/return_qr_code",
+          "GET /workshop/api/management/users/all",
+          "GET /workshop/api/mechanic/",
+          "GET /workshop/api/mechanic/receive_report",
+          "GET /workshop/api/mechanic/mechanic_report",
+          "GET /workshop/api/mechanic/service_requests"
+        ]
+      },
+      {
+        "title": "Missing nosniff header",
+        "severity": "low",
+        "confidence": "medium",
+        "endpoint": "GET /community/api/v2/community/posts/recent",
+        "evidence": {
+          "status": 401,
+          "content_type": "application/json",
+          "bytes": 25,
+          "sha256": "f39b276ac5d639eed5759569c68389c85b2c222219d8c7f6abfb420f1013379c"
+        },
+        "remediation": "Send X-Content-Type-Options: nosniff.",
+        "also_seen_on": []
+      }
+    ],
+    "checked": [
+      "GET /identity/api/v2/user/dashboard",
+      "GET /identity/api/v2/user/videos/convert_video",
+      "GET /identity/api/v2/vehicle/vehicles",
+      "GET /community/api/v2/community/posts/recent",
+      "GET /workshop/api/shop/products",
+      "GET /workshop/api/shop/orders/all",
+      "GET /workshop/api/shop/return_qr_code",
+      "GET /workshop/api/management/users/all",
+      "GET /workshop/api/mechanic/",
+      "GET /workshop/api/mechanic/receive_report",
+      "GET /workshop/api/mechanic/mechanic_report",
+      "GET /workshop/api/mechanic/service_requests"
+    ],
+    "not_tested": []
+  }
+}

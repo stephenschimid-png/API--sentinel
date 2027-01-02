@@ -48,6 +48,10 @@ def check_auth(gate: Gate, base_url: str, endpoints: list[dict]) -> dict:
             findings.append(finding(title, "high", name, response, fix))
         elif response.status_code in (401, 403):
             passed.append(name)
+        elif response.status_code >= 500:
+            fix = "Reject requests with no credentials before reaching business logic."
+            title = "Missing authentication causes a server error"
+            findings.append(finding(title, "medium", name, response, fix))
         else:
             skipped.append(f"{name} (inconclusive: status {response.status_code})")
     return {"findings": findings, "passed": passed, "not_tested": skipped}

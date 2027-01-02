@@ -21,7 +21,7 @@ def run(tmp_path, status, body="", method="GET", path="/x"):
     return check_auth(gate, "http://lab.test", [endpoint])
 
 
-@pytest.mark.parametrize("status, found, passed", [(200, 1, 0), (401, 0, 1), (500, 0, 0)])
+@pytest.mark.parametrize("status, found, passed", [(200, 1, 0), (401, 0, 1), (500, 1, 0)])
 def test_status(tmp_path, status, found, passed):
     result = run(tmp_path, status)
     assert (len(result["findings"]), len(result["passed"])) == (found, passed)
@@ -37,3 +37,9 @@ def test_error_disclosure(tmp_path):
 def test_unsafe_or_incomplete_is_not_sent(tmp_path, method, path):
     result = run(tmp_path, 200, method=method, path=path)
     assert result["findings"] == [] and len(result["not_tested"]) == 1
+
+
+def test_server_error_without_credentials_is_flagged(tmp_path):
+    result = run(tmp_path, 500, "Internal Server Error")
+    assert result["findings"][0]["title"] == "Missing authentication causes a server error"
+    assert result["findings"][0]["severity"] == "medium"

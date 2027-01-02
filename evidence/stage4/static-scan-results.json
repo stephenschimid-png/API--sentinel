@@ -1,0 +1,397 @@
+{
+  "total_endpoints": 44,
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/signup",
+      "summary": "Sign up",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/login",
+      "summary": "Login",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/forget-password",
+      "summary": "Forgot Password",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v3/check-otp",
+      "summary": "Check OTP - Version 3",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v2/check-otp",
+      "summary": "Check OTP - Version 2",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v4.0/user/login-with-token",
+      "summary": "Login with email token",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/auth/v2.7/user/login-with-token",
+      "summary": "Login with email token - v2.7",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/reset-password",
+      "summary": "Reset Password",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/change-email",
+      "summary": "Change user email",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/verify-email-token",
+      "summary": "Verify Email Token",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/user/dashboard",
+      "summary": "Get user dashboard data",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/pictures",
+      "summary": "Update user profile picture",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/user/videos",
+      "summary": "Upload User profile video",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/user/videos/{video_id}",
+      "summary": "Get User Profile Video",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "PUT",
+      "path": "/identity/api/v2/user/videos/{video_id}",
+      "summary": "Update User Profile Video by video_id",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/api/v2/user/videos/{video_id}",
+      "summary": "Delete Profile Video by video_id",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/user/videos/convert_video",
+      "summary": "Convert Profile Video",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "DELETE",
+      "path": "/identity/api/v2/admin/videos/{video_id}",
+      "summary": "Delete Profile Video Admin",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/vehicles",
+      "summary": "Get user vehicles",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/vehicle/add_vehicle",
+      "summary": "Add the user vehicle",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/identity/api/v2/vehicle/{vehicleId}/location",
+      "summary": "Get Vehicle Location",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/identity/api/v2/vehicle/resend_email",
+      "summary": "Resend Vehicle Details Email",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/{postId}",
+      "summary": "Get Post",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/community/posts",
+      "summary": "Create Post",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/community/posts/{postId}/comment",
+      "summary": "Post Comment",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/community/api/v2/community/posts/recent",
+      "summary": "Get Recent Posts",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/coupon/new-coupon",
+      "summary": "Add a New Coupon",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/community/api/v2/coupon/validate-coupon",
+      "summary": "Validate Coupon",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/products",
+      "summary": "Get Products",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/products",
+      "summary": "Add A New Product",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/orders",
+      "summary": "Create Order",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "PUT",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "summary": "Update Order",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/{order_id}",
+      "summary": "Get Order Based on ID",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/orders/all",
+      "summary": "Get Orders",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/orders/return_order",
+      "summary": "Return Order",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/shop/apply_coupon",
+      "summary": "Apply Coupon",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/shop/return_qr_code",
+      "summary": "Get Workshop",
+      "authentication": "optional",
+      "requires_review": true
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/management/users/all",
+      "summary": "Get Workshop Users Detail",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/",
+      "summary": "Get Mechanics",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/merchant/contact_mechanic",
+      "summary": "Contact Mechanic",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/receive_report",
+      "summary": "Create and Assign a Service Report",
+      "authentication": "not_required",
+      "requires_review": true
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/mechanic_report",
+      "summary": "Get Service Report",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "GET",
+      "path": "/workshop/api/mechanic/service_requests",
+      "summary": "Get Service Reports for a Mechanic",
+      "authentication": "required",
+      "requires_review": false
+    },
+    {
+      "method": "POST",
+      "path": "/workshop/api/mechanic/signup",
+      "summary": "New Mechanic Signup",
+      "authentication": "not_required",
+      "requires_review": true
+    }
+  ],
+  "skipped_paths": [],
+  "disclaimer": "Authentication status reflects the API specification only. It does not confirm whether the live API enforces authentication.",
+  "findings": [
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/signup",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/login",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/forget-password",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v3/check-otp",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v2/check-otp",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v4.0/user/login-with-token",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /identity/api/auth/v2.7/user/login-with-token",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "high",
+      "confidence": "low",
+      "endpoint": "POST /workshop/api/mechanic/signup",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication explicitly turned off",
+      "severity": "medium",
+      "confidence": "low",
+      "endpoint": "GET /workshop/api/mechanic/receive_report",
+      "evidence": "The specification shows authentication as 'not_required'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    },
+    {
+      "title": "Authentication is optional",
+      "severity": "low",
+      "confidence": "low",
+      "endpoint": "GET /workshop/api/shop/return_qr_code",
+      "evidence": "The specification shows authentication as 'optional'.",
+      "remediation": "If this is not meant to be public, require authentication in the API and declare it in the specification."
+    }
+  ]
+}
