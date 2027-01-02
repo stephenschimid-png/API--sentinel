@@ -3,7 +3,7 @@ from typing import Any
 from app.analyzers.secrets import secret_findings
 from app.analyzers.transport import transport_findings
 
-ORDER = {"high": 0, "medium": 1, "low": 2}
+ORDER = {"high": 0, "medium": 1, "low": 2, "info": 3}
 METHODS = ("get", "put", "post", "delete", "options", "head", "patch", "trace")
 
 

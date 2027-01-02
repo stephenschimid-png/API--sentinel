@@ -34,7 +34,8 @@ def auth_findings(endpoints: list[dict[str, Any]]) -> list[dict[str, str]]:
                 "in the API and declare it in the specification.",
             }
         )
-    order = {"high": 0, "medium": 1, "low": 2}
+    mark_public_routes(findings)
+    order = {"high": 0, "medium": 1, "low": 2, "info": 3}
     return sorted(findings, key=lambda finding: order[finding["severity"]])
 
 
@@ -42,3 +43,24 @@ def scan_with_findings(spec: dict[str, Any]) -> dict[str, Any]:
     result = scan(spec)
     result["findings"] = add_scheme_findings(spec, auth_findings(result["endpoints"]))
     return result
+
+
+PUBLIC_ROUTES = {
+    "signup",
+    "register",
+    "login",
+    "login-with-token",
+    "forget-password",
+    "forgot-password",
+    "reset-password",
+    "check-otp",
+}
+
+
+def mark_public_routes(findings: list[dict[str, str]]) -> None:
+    """Sign-in routes must work without login: list for review, don't rate as flaws."""
+    for item in findings:
+        if item["endpoint"].rstrip("/").split("/")[-1].lower() in PUBLIC_ROUTES:
+            item["title"] = "Public sign-in route: review by hand"
+            item["severity"] = "info"
+            item["remediation"] = "Check rate limits, error messages and code or token expiry."
